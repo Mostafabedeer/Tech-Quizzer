@@ -1,7 +1,7 @@
 <div align="center">
   <img src="public/tech_quizzer_logo.png" alt="Tech Quizzer logo" width="180" />
   <h1>Tech Quizzer</h1>
-  <p>Build focused practice rounds or explore published quizzes on technology topics.</p>
+  <p>Interactive Technology Quiz Platform</p>
   <p><a href="https://tech-quizzer.vercel.app/">Try the live demo</a></p>
 </div>
 

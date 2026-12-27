@@ -1,88 +1,79 @@
-### Live Demo
+<div align="center">
+  <img src="public/tech_quizzer_logo.png" alt="Tech Quizzer logo" width="180" />
+  <h1>Tech Quizzer</h1>
+  <p>Build focused practice rounds or explore published quizzes on technology topics.</p>
+  <p><a href="https://tech-quizzer.vercel.app/">Try the live demo</a></p>
+</div>
 
-Open [Tech-Quizzer](https://mostafabedeer.github.io/Tech-Quizzer/)
+## About
 
-## QuizAPI configuration
+Tech Quizzer is a React quiz app powered by [QuizAPI](https://quizapi.io/). Create a custom practice session by choosing a category, optional tags, difficulty, question types, and quiz length, or browse and search published quizzes.
 
-The app uses QuizAPI's documented `/api/v1` endpoints. Set `REACT_APP_QUIZAPI_KEY` in `.env.local` for local development or in the environment that builds the app:
+## Features
+
+- **Random practice:** Filter questions by category, tags, and difficulty.
+- **Quiz library:** Browse published quizzes and search by title, description, category, or tag.
+- **Flexible question sets:** Choose multiple-choice, true/false, and open-ended questions, then set a quiz length of up to 30 questions.
+- **Timed sessions:** Follow your progress and see a score summary when you finish.
+- **Open-ended responses:** Type an answer for self-check; open-ended questions are not automatically scored.
+
+## Getting Started
+
+### Requirements
+
+- [Node.js](https://nodejs.org/) and npm
+- A [QuizAPI](https://quizapi.io/) API key for loading questions and published quizzes
+
+### Install
+
+From the project root, install the locked dependencies:
+
+```bash
+npm ci
+```
+
+Create a `.env.local` file in the project root and add your QuizAPI key:
 
 ```text
 REACT_APP_QUIZAPI_KEY=your_api_key
 ```
 
-Create React App embeds this value in the browser bundle, so it is visible to users and is not suitable for keeping a private key secret. For a production deployment, send QuizAPI requests through a server-side proxy. Revoke and replace any API key previously committed to this repository.
+`.env.local` is excluded by `.gitignore`. Restart the development server after changing environment variables.
 
+Start the app:
 
-https://github.com/user-attachments/assets/0f3fab3d-ea46-44c4-aa84-a7e202f09cbb
+```bash
+npm start
+```
 
-
-# Getting Started with Create React App
-
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The app opens at [http://localhost:3000](http://localhost:3000).
 
 ## Available Scripts
 
-In the project directory, you can run:
+| Command          | Description                                               |
+| ---------------- | --------------------------------------------------------- |
+| `npm start`      | Run the development server.                               |
+| `npm test`       | Run the test suite in watch mode.                         |
+| `npm run build`  | Create an optimized production build in `build/`.         |
+| `npm run deploy` | Build and publish the `build/` directory to GitHub Pages. |
 
-### `npm start`
+## API Key Security
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Create React App embeds variables prefixed with `REACT_APP_` in the browser bundle. The QuizAPI key is therefore visible to users and must not be treated as a private secret. Never commit a real key; if a key has been exposed, revoke it and issue a replacement. For deployments that require a confidential key, route API requests through a server-side proxy instead of exposing the key in the client.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Project Structure
 
-### `npm test`
+```text
+public/                 Static assets and app metadata
+src/
+  api/                  QuizAPI requests and response normalization
+  components/            Quiz setup, gameplay, and results UI
+  contexts/              Quiz state and actions
+  hooks/                 Shared React hooks
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Built With
 
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- [React](https://react.dev/) 19
+- [Create React App](https://create-react-app.dev/) (`react-scripts`)
+- [QuizAPI](https://quizapi.io/)

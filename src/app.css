@@ -1905,6 +1905,20 @@ pre code {
   .app {
     max-width: 96rem;
   }
+
+  .main {
+    position: relative;
+  }
+
+  .progress {
+    padding-top: 5.6rem;
+  }
+
+  .quiz-footer .timer {
+    position: absolute;
+    top: clamp(2.4rem, 4vw, 4rem);
+    right: clamp(2.4rem, 4vw, 4rem);
+  }
 }
 
 @media (max-width: 639px) {

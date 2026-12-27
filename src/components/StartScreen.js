@@ -2,66 +2,78 @@ import { useEffect, useState } from "react";
 import Loader from "./Loader";
 import { useQuiz } from "../contexts/QuizContext";
 import { useApiKey } from "../hooks/useApiKey";
+import { fetchQuestions as requestQuestions } from "../api/quizApi";
 
 function StartScreen() {
   const [isLoading, setIsLoading] = useState(true);
-  const { limit, difficulty, tag, dispatch } = useQuiz();
+  const {
+    limit,
+    difficulty,
+    tag,
+    tags,
+    questionTypes,
+    mode,
+    dispatch,
+  } = useQuiz();
   const API_KEY = useApiKey();
 
   useEffect(
     function () {
+      let isCurrent = true;
+
       async function fetchQuestions() {
+        if (mode === "browse") {
+          setIsLoading(false);
+          return;
+        }
+
         try {
           setIsLoading(true);
-          const res = await fetch(
-            `https://quizapi.io/api/v1/questions?apiKey=${API_KEY}&category=${tag}&difficulty=${
-              difficulty === "any" ? " " : difficulty
-            }&limit=${limit}`
-          );
-
-          const data = await res.json();
-          dispatch({
-            type: "dataReceived",
-            payload: data,
+          const data = await requestQuestions({
+            category: tag,
+            difficulty,
+            limit,
+            tags,
+            types: questionTypes,
+            apiKey: API_KEY,
           });
+          if (isCurrent) {
+            dispatch({
+              type: "dataReceived",
+              payload: data,
+            });
+          }
         } catch (err) {
-          dispatch({
-            type: "dataFailed",
-            payload: "An error occurred while fetching questions",
-          });
+          if (isCurrent) {
+            dispatch({
+              type: "dataFailed",
+              payload: err.message || "An error occurred while fetching questions.",
+            });
+          }
         } finally {
-          setIsLoading(false);
+          if (isCurrent) setIsLoading(false);
         }
       }
+
       fetchQuestions();
+
+      return () => {
+        isCurrent = false;
+      };
     },
-    [dispatch, limit, difficulty, tag, API_KEY]
+    [dispatch, limit, difficulty, tag, tags, questionTypes, mode, API_KEY]
   );
 
   if (isLoading) return <Loader />;
   return (
-    <div className='start'>
-      <h3>
-        Ary you ready
-        <img
-          className='ready_emoji'
-          src='ready.webp'
-          alt='smile emoji'
-          loading='lazy'
-        />
-        ?
-      </h3>
-
-      <button className='btn-play' onClick={() => dispatch({ type: "active" })}>
-        S T A R T
-        <div id='clip'>
-          <div id='leftTop' className='corner'></div>
-          <div id='rightBottom' className='corner'></div>
-          <div id='rightTop' className='corner'></div>
-          <div id='leftBottom' className='corner'></div>
-        </div>
-        <span id='rightArrow' className='arrow'></span>
-        <span id='leftArrow' className='arrow'></span>
+    <div className='start-screen'>
+      <div className='step-heading'>
+        <p className='eyebrow'>YOUR QUIZ IS READY</p>
+        <h2>Ready to begin?</h2>
+        <p>Take a breath, trust what you know, and enjoy the challenge.</p>
+      </div>
+      <button className='btn btn-primary start-button' onClick={() => dispatch({ type: "active" })}>
+        Start quiz <span aria-hidden='true'>→</span>
       </button>
     </div>
   );

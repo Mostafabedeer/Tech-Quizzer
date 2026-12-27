@@ -2,6 +2,16 @@
 
 Open [Tech-Quizzer](https://mostafabedeer.github.io/Tech-Quizzer/)
 
+## QuizAPI configuration
+
+The app uses QuizAPI's documented `/api/v1` endpoints. Set `REACT_APP_QUIZAPI_KEY` in `.env.local` for local development or in the environment that builds the app:
+
+```text
+REACT_APP_QUIZAPI_KEY=your_api_key
+```
+
+Create React App embeds this value in the browser bundle, so it is visible to users and is not suitable for keeping a private key secret. For a production deployment, send QuizAPI requests through a server-side proxy. Revoke and replace any API key previously committed to this repository.
+
 
 https://github.com/user-attachments/assets/0f3fab3d-ea46-44c4-aa84-a7e202f09cbb
 

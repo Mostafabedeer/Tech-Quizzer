@@ -8,14 +8,18 @@ function Progress() {
   const numQuestions = questions.length;
 
   return (
-    <header className='progress'>
+    <header className='progress' aria-label='Quiz progress'>
       <progress max={numQuestions} value={index + Number(answer !== null)} />
       <p>
-        Question <strong> {index + 1}</strong> /{numQuestions}
+        Question <strong>{index + 1}</strong> <span>of {numQuestions}</span>
       </p>
-      <p>
-        <strong>{points}</strong> /{totalPoints} Points
-      </p>
+      {totalPoints > 0 ? (
+        <p>
+          <strong>{points}</strong> <span>of {totalPoints} points</span>
+        </p>
+      ) : (
+        <p>No automatically scored questions</p>
+      )}
     </header>
   );
 }

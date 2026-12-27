@@ -8,10 +8,10 @@ function NextBtn() {
   if (index < numQuestions - 1)
     return (
       <button
-        className='btn btn-ui'
+        className='btn btn-primary btn-ui'
         onClick={() => dispatch({ type: "nextQuestion" })}
       >
-        Next
+        Next question
       </button>
     );
 
@@ -37,7 +37,7 @@ function NextBtn() {
             </svg>
           </div>
         </div>
-        <span>Submit</span>
+        <span>Finish quiz</span>
       </button>
     );
 }

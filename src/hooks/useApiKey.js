@@ -1,5 +1,5 @@
 function useApiKey() {
-  return "uTE8WNVS33ToyjvNe8oS3mXpWhnfLKbsL9EpwQJS";
+  return process.env.REACT_APP_QUIZAPI_KEY || "";
 }
 
 export { useApiKey };

@@ -1,5 +1,5 @@
 function Footer({ children }) {
-  return <footer>{children}</footer>;
+  return <footer className='quiz-footer'>{children}</footer>;
 }
 
 export default Footer;

@@ -4,7 +4,7 @@ import { useTotalPoints } from "../hooks/useTotalPoints";
 function FinishScreen() {
   const { points, highScore, dispatch } = useQuiz();
   const totalPoints = useTotalPoints();
-  const scorePercentage = (points / totalPoints) * 100;
+  const scorePercentage = totalPoints > 0 ? (points / totalPoints) * 100 : null;
 
   let emoji;
   if (scorePercentage === 100)
@@ -17,24 +17,34 @@ function FinishScreen() {
     emoji = <img src='bad.webp' alt='bad emoji' loading='lazy' />;
   if (scorePercentage > 0 && scorePercentage < 50)
     emoji = <img src='dizy.webp' alt='very bad emoji' loading='lazy' />;
-  if (points === 0)
+  if (totalPoints > 0 && points === 0)
     emoji = <img src='cry.webp' alt='sad emoji' loading='lazy' />;
 
-  const percentage = (points / totalPoints) * 100;
   return (
-    <div className='main__content'>
-      <p className='result_container'>
-        <span className='emoji'>{emoji}</span> You scored {points} out of{" "}
-        {totalPoints} ({Math.ceil(percentage)})%
-      </p>
+    <div className='main__content finish-screen'>
+      <div className='step-heading'>
+        <p className='eyebrow'>SESSION COMPLETE</p>
+        <h2>Nice work showing up.</h2>
+      </div>
+      {totalPoints > 0 ? (
+        <div className='result_container'>
+          <span className='emoji'>{emoji}</span> You scored {points} out of{" "}
+          {totalPoints} ({Math.ceil(scorePercentage)}%)
+        </div>
+      ) : (
+        <div className='result_container'>
+          No automatically scored questions in this quiz. Your typed responses
+          were for self-check only.
+        </div>
+      )}
       <p className='highscore'>
-        (highscore: <span className='score_number'>{highScore}</span>)
+        Session high score <span className='score_number'>{highScore}</span>
       </p>
       <button
-        className='btn-restart'
+        className='btn btn-primary btn-restart'
         onClick={() => dispatch({ type: "restart" })}
       >
-        Restart Quiz
+        Restart quiz
       </button>
     </div>
   );

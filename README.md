@@ -5,7 +5,7 @@
   <p><a href="https://tech-quizzer.vercel.app/">Try the live demo</a></p>
 </div>
 
-## About
+## Project Overview
 
 Tech Quizzer is a React quiz app powered by [QuizAPI](https://quizapi.io/). Create a custom practice session by choosing a category, optional tags, difficulty, question types, and quiz length, or browse and search published quizzes.
 
@@ -74,6 +74,8 @@ src/
 
 ## Built With
 
-- [React](https://react.dev/) 19
-- [Create React App](https://create-react-app.dev/) (`react-scripts`)
-- [QuizAPI](https://quizapi.io/)
+- **Frontend:** JavaScript, HTML5, CSS3, [React](https://react.dev/) 19, and React DOM 19
+- **Build tooling:** [Create React App](https://create-react-app.dev/) (`react-scripts`) and npm
+- **Quiz data:** [QuizAPI](https://quizapi.io/)
+- **Testing:** Jest and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
+- **Deployment:** GitHub Pages via `gh-pages`
